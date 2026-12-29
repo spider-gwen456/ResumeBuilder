@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#542344">
+
+    <title>ResumeCraft | Professional Resume Builder</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <a href="/" class="brand">
+            Resume<span>Craft</span><i>.</i>
+        </a>
+
+        <div class="topbar-note">
+            <span class="status-dot"></span>
+            Your next opportunity starts here
+        </div>
+    </header>
+
+
+    <!-- INTRODUCTION -->
+    <main class="main-container">
+
+        <section class="intro">
+            <div class="intro-content">
+                <span class="eyebrow">YOUR CAREER, BEAUTIFULLY PRESENTED</span>
+
+                <h1>Build a resume that<br>
+                    <span>opens new doors.</span>
+                </h1>
+
+                <p>
+                    Bring your experience, skills and achievements together
+                    in one professional document.
+                </p>
+            </div>
+
+            <div class="intro-decoration">
+                <div class="decoration-circle circle-one"></div>
+                <div class="decoration-circle circle-two"></div>
+                <div class="decoration-line"></div>
+                <span>RC</span>
+            </div>
+        </section>
+
+
+        <!-- FORM CARD -->
+        <section class="builder-card">
+
+            <div class="card-heading">
+                <div>
+                    <span class="section-label">RESUME WORKSPACE</span>
+                    <h2>Personalize your profile</h2>
+                    <p>Complete the sections below to create your resume.</p>
+                </div>
+
+                <div class="required-note">
+                    <span>*</span> Required fields
+                </div>
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+            {% if error %}
+                <div class="error-message" role="alert">
+                    <span class="error-icon">!</span>
+                    {{ error }}
+                </div>
+            {% endif %}
+
+
+            <form method="POST"
+                  action="/"
+                  enctype="multipart/form-data"
+                  id="resumeForm">
+
+
+                <!-- PERSONAL INFORMATION -->
+                <section class="form-section">
+
+                    <div class="section-heading">
+                        <span class="section-number">01</span>
+
+                        <div>
+                            <h3>Personal Information</h3>
+                            <p>Start with the details employers need to reach you.</p>
+                        </div>
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="name">Full Name <span>*</span></label>
+
+                            <input type="text"
+                                   id="name"
+                                   name="name"
+                                   placeholder="e.g. Alex Morgan"
+                                   maxlength="100"
+                                   value="{{ data.get('name', '') }}"
+                                   autocomplete="name"
+                                   required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="email">Email Address <span>*</span></label>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   placeholder="alex@example.com"
+                                   maxlength="254"
+                                   value="{{ data.get('email', '') }}"
+                                   autocomplete="email"
+                                   required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span>*</span></label>
+
+                            <input type="tel"
+                                   id="phone"
+                                   name="phone"
+                                   placeholder="+92 300 1234567"
+                                   maxlength="30"
+                                   value="{{ data.get('phone', '') }}"
+                                   autocomplete="tel"
+                                   required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="location">Location</label>
+
+                            <input type="text"
+                                   id="location"
+                                   name="location"
+                                   placeholder="City, Country"
+                                   maxlength="200"
+                                   value="{{ data.get('location', '') }}"
+                                   autocomplete="address-level2">
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="linkedin">LinkedIn Profile</label>
+
+                            <input type="url"
+                                   id="linkedin"
+                                   name="linkedin"
+                                   placeholder="https://linkedin.com/in/username"
+                                   maxlength="500"
+                                   value="{{ data.get('linkedin', '') }}">
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="github">GitHub Profile</label>
+
+                            <input type="url"
+                                   id="github"
+                                   name="github"
+                                   placeholder="https://github.com/username"
+                                   maxlength="500"
+                                   value="{{ data.get('github', '') }}">
+                        </div>
+
+
+                        <div class="form-group full-width">
+                            <label for="portfolio">Portfolio Website</label>
+
+                            <input type="url"
+                                   id="portfolio"
+                                   name="portfolio"
+                                   placeholder="https://yourportfolio.com"
+                                   maxlength="500"
+                                   value="{{ data.get('portfolio', '') }}">
+                        </div>
+
+                    </div>
+
+
+                    <!-- PHOTO UPLOAD -->
+                    <div class="form-group photo-group">
+
+                        <label for="photo">Profile Photograph</label>
+
+                        <div class="photo-upload-area">
+
+                            <div class="photo-preview" id="photoPreview">
+                                <span>+</span>
+                            </div>
+
+                            <div class="photo-upload-content">
+                                <input type="file"
+                                       id="photo"
+                                       name="photo"
+                                       accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+
+                                <p>Optional. JPG or PNG, maximum 5 MB.</p>
+                                <small>A professional photograph is not required for most applications.</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PROFESSIONAL SUMMARY -->
+                <section class="form-section">
+
+                    <div class="section-heading">
+                        <span class="section-number">02</span>
+
+                        <div>
+                            <h3>Professional Summary</h3>
+                            <p>A short introduction highlighting your professional strengths.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="summary">About You</label>
+
+                        <textarea id="summary"
+                                  name="summary"
+                                  rows="5"
+                                  maxlength="2000"
+                                  placeholder="Write 2–4 sentences about your background, strengths and career interests...">{{ data.get('summary', '') }}</textarea>
+
+                        <div class="field-hint">
+                            Keep it concise, relevant and specific.
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EDUCATION -->
+                <section class="form-section">
+
+                    <div class="section-heading section-heading-action">
+
+                        <div class="heading-left">
+                            <span class="section-number">03</span>
+
+                            <div>
+                                <h3>Education</h3>
+                                <p>Add your academic qualifications.</p>
+                            </div>
+                        </div>
+
+                        <button type="button"
+                                class="add-button"
+                                onclick="addEntry('education')">
+                            + Add Education
+                        </button>
+
+                    </div>
+
+
+                    <div id="educationContainer">
+
+                        <div class="entry-card">
+
+                            <div class="entry-top">
+                                <span>EDUCATION ENTRY</span>
+                                <button type="button"
+                                        class="remove-button"
+                                        onclick="removeEntry(this)">
+                                    Remove
+                                </button>
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label>Degree / Qualification</label>
+
+                                    <input type="text"
+                                           name="edu_degree[]"
+                                           placeholder="e.g. BS Computer Science">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Institution</label>
+
+                                    <input type="text"
+                                           name="edu_institution[]"
+                                           placeholder="University or College">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Duration / Graduation Year</label>
+
+                                    <input type="text"
+                                           name="edu_dates[]"
+                                           placeholder="2024 – 2028">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Grade / Additional Details</label>
+
+                                    <input type="text"
+                                           name="edu_details[]"
+                                           placeholder="CGPA, relevant coursework, etc.">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EXPERIENCE -->
+                <section class="form-section">
+
+                    <div class="section-heading section-heading-action">
+
+                        <div class="heading-left">
+                            <span class="section-number">04</span>
+
+                            <div>
+                                <h3>Work Experience</h3>
+                                <p>Include employment, internships or relevant professional experience.</p>
+                            </div>
+                        </div>
+
+                        <button type="button"
+                                class="add-button"
+                                onclick="addEntry('experience')">
+                            + Add Experience
+                        </button>
+
+                    </div>
+
+
+                    <div id="experienceContainer">
+
+                        <div class="entry-card">
+
+                            <div class="entry-top">
+                                <span>EXPERIENCE ENTRY</span>
+
+                                <button type="button"
+                                        class="remove-button"
+                                        onclick="removeEntry(this)">
+                                    Remove
+                                </button>
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label>Job Title</label>
+
+                                    <input type="text"
+                                           name="job_title[]"
+                                           placeholder="e.g. Software Intern">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Company / Organization</label>
+
+                                    <input type="text"
+                                           name="company[]"
+                                           placeholder="Organization name">
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label>Duration</label>
+
+                                    <input type="text"
+                                           name="job_dates[]"
+                                           placeholder="June 2025 – August 2025">
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label>Responsibilities and Achievements</label>
+
+                                    <textarea name="job_description[]"
+                                              rows="4"
+                                              maxlength="1500"
+                                              placeholder="Describe your responsibilities and measurable achievements..."></textarea>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PROJECTS -->
+                <section class="form-section">
+
+                    <div class="section-heading section-heading-action">
+
+                        <div class="heading-left">
+                            <span class="section-number">05</span>
+
+                            <div>
+                                <h3>Projects</h3>
+                                <p>Showcase personal, academic or professional projects.</p>
+                            </div>
+                        </div>
+
+                        <button type="button"
+                                class="add-button"
+                                onclick="addEntry('projects')">
+                            + Add Project
+                        </button>
+
+                    </div>
+
+
+                    <div id="projectsContainer">
+
+                        <div class="entry-card">
+
+                            <div class="entry-top">
+                                <span>PROJECT ENTRY</span>
+
+                                <button type="button"
+                                        class="remove-button"
+                                        onclick="removeEntry(this)">
+                                    Remove
+                                </button>
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label>Project Name</label>
+
+                                    <input type="text"
+                                           name="project_name[]"
+                                           placeholder="Your project title">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Technologies Used</label>
+
+                                    <input type="text"
+                                           name="project_technologies[]"
+                                           placeholder="Python, Flask, HTML, CSS">
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label>Project Description</label>
+
+                                    <textarea name="project_description[]"
+                                              rows="4"
+                                              maxlength="1500"
+                                              placeholder="What does the project do? What did you build?"></textarea>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label>Project Link</label>
+
+                                    <input type="url"
+                                           name="project_link[]"
+                                           placeholder="https://github.com/username/project">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SKILLS -->
+                <section class="form-section">
+
+                    <div class="section-heading">
+                        <span class="section-number">06</span>
+
+                        <div>
+                            <h3>Skills</h3>
+                            <p>List your technical and professional abilities.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="skills">Skills</label>
+
+                        <textarea id="skills"
+                                  name="skills"
+                                  rows="5"
+                                  maxlength="1000"
+                                  placeholder="Python&#10;C++&#10;Flask&#10;Cybersecurity&#10;Problem Solving">{{ data.get('skills', '') }}</textarea>
+
+                        <div class="field-hint">
+                            Enter one skill per line.
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ADDITIONAL INFORMATION -->
+                <section class="form-section">
+
+                    <div class="section-heading">
+                        <span class="section-number">07</span>
+
+                        <div>
+                            <h3>Additional Information</h3>
+                            <p>Include other relevant details that strengthen your profile.</p>
+                        </div>
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="certificates">Certifications</label>
+
+                            <textarea id="certificates"
+                                      name="certificates"
+                                      rows="4"
+                                      maxlength="1000"
+                                      placeholder="Certification name&#10;Issuing organization">{{ data.get('certificates', '') }}</textarea>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="awards">Achievements</label>
+
+                            <textarea id="awards"
+                                      name="awards"
+                                      rows="4"
+                                      maxlength="1000"
+                                      placeholder="Awards, competitions and accomplishments">{{ data.get('awards', '') }}</textarea>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="languages">Languages</label>
+
+                            <textarea id="languages"
+                                      name="languages"
+                                      rows="3"
+                                      maxlength="1000"
+                                      placeholder="English – Fluent&#10;Urdu – Native">{{ data.get('languages', '') }}</textarea>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="interests">Interests</label>
+
+                            <textarea id="interests"
+                                      name="interests"
+                                      rows="3"
+                                      maxlength="1000"
+                                      placeholder="Technology&#10;Research&#10;Reading">{{ data.get('interests', '') }}</textarea>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SUBMIT -->
+                <div class="form-footer">
+
+                    <div class="footer-note">
+                        <span class="marigold-dot"></span>
+
+                        Your information is used to generate your resume.
+                        No permanent PDF file is stored.
+                    </div>
+
+                    <button type="submit"
+                            class="submit-button"
+                            id="submitButton">
+
+                        <span>Generate My Resume</span>
+                        <span class="button-arrow">→</span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <a href="/" class="footer-brand">ResumeCraft<span>.</span></a>
+
+        <p>Thoughtfully crafted for your next opportunity.</p>
+
+        <span class="footer-credit">
+            Built with Python · Flask · ReportLab
+        </span>
+
+    </footer>
+
+</div>
+
+
+<!-- ========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+    // ------------------------------------------------------
+    // ADD NEW EDUCATION, EXPERIENCE OR PROJECT ENTRY
+    // ------------------------------------------------------
+
+    function addEntry(type) {
+
+        const container = document.getElementById(type + "Container");
+
+        if (!container) return;
+
+        const firstEntry = container.querySelector(".entry-card");
+
+        if (!firstEntry) return;
+
+        const newEntry = firstEntry.cloneNode(true);
+
+        newEntry.querySelectorAll("input, textarea").forEach(field => {
+            field.value = "";
+        });
+
+        container.appendChild(newEntry);
+
+        newEntry.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+
+
+    // ------------------------------------------------------
+    // REMOVE AN ENTRY
+    // ------------------------------------------------------
+
+    function removeEntry(button) {
+
+        const container = button.closest(".entry-card");
+
+        if (container) {
+            container.remove();
+        }
+    }
+
+
+    // ------------------------------------------------------
+    // PROFILE PHOTO PREVIEW
+    // ------------------------------------------------------
+
+    const photoInput = document.getElementById("photo");
+    const photoPreview = document.getElementById("photoPreview");
+
+    photoInput.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (!["image/jpeg", "image/png"].includes(file.type)) {
+            alert("Please select a JPG or PNG image.");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("Image must be smaller than 5 MB.");
+            this.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+
+            photoPreview.innerHTML = "";
+
+            const image = document.createElement("img");
+
+            image.src = event.target.result;
+
+            photoPreview.appendChild(image);
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+
+    // ------------------------------------------------------
+    // PREVENT DOUBLE FORM SUBMISSION
+    // ------------------------------------------------------
+
+    document.getElementById("resumeForm").addEventListener(
+        "submit",
+        function () {
+
+            const button = document.getElementById("submitButton");
+
+            button.disabled = true;
+
+            button.querySelector("span:first-child").textContent =
+                "Generating Resume...";
+
+        }
+    );
+
+</script>
+
+</body>
+</html>
